@@ -104,3 +104,4 @@ alias dkillcon="dkillcon"
 
 splash
 cd /srv
+rm /tmp/.sshrc_kenzo.file

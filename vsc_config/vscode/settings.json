@@ -111,7 +111,6 @@
         "**/.svn": true,
         "**/CVS": true,
         "**/Thumbs.db": true,
-        "data/": true,
         "tmp/": true
     },
     "workbench.settings.showAISearchToggle": false,
@@ -145,7 +144,8 @@
     "vs-kubernetes": {
         "vs-kubernetes.crd-code-completion": "disabled",
         "vscode-kubernetes.helm-path-linux": "/home/kenzo/.local/state/vs-kubernetes/tools/helm/linux-amd64/helm",
-        "vscode-kubernetes.minikube-path-linux": "/home/kenzo/.local/state/vs-kubernetes/tools/minikube/linux-amd64/minikube"
+        "vscode-kubernetes.minikube-path-linux": "/home/kenzo/.local/state/vs-kubernetes/tools/minikube/linux-amd64/minikube",
+        "vs-kubernetes.minikube-show-information-expiration": "2026-10-15T12:36:43.903Z"
     },
     "[xml]": {
         "editor.defaultFormatter": "DotJoshJohnson.xml"
@@ -155,4 +155,49 @@
     ],
     "python.analysis.includeExtraPathSymbolsInSymbolSearch": true,
     "debug.breakpointsView.presentation": "tree",
+    "Lua.runtime.version": "Lua 5.2",
+    "Lua.diagnostics.globals": [
+        "bit",
+        "colors",
+        "colours",
+        "commands",
+        "disk",
+        "fs",
+        "gps",
+        "help",
+        "http",
+        "keys",
+        "multishell",
+        "paintutils",
+        "parallel",
+        "peripheral",
+        "pocket",
+        "rednet",
+        "redstone",
+        "rs",
+        "settings",
+        "shell",
+        "term",
+        "textutils",
+        "turtle",
+        "vector",
+        "window",
+        "_CC_DEFAULT_SETTINGS",
+        "_HOST",
+        "printError",
+        "write",
+        "read",
+        "sleep"
+    ],
+    "Lua.runtime.builtin": {
+        "bit32": "enable",
+        "bit": "disable",
+        "utf8": "enable"
+    },
+    "Lua.diagnostics.disable": [
+        "undefined-field",
+        "deprecated"
+    ],
+    "todo-tree.ripgrep.ripgrep": "/usr/bin/rg",
+
 }

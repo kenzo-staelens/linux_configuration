@@ -2,3 +2,5 @@ root:
   name: multitool
   # supports absolute paths
   script_dir: scripts
+  requirements:
+    - argcomplete

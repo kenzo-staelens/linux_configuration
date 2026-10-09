@@ -1,3 +1,5 @@
+export PYTORCH_ROCM_ARCH=gfx1103
+export HSA_OVERRIDE_GFX_VERSION=11.0.3
 export ZDOTDIR="$HOME/zsh"
 export XDG_CACHE_HOME="$HOME/cache"
 
