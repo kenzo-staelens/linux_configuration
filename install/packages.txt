@@ -1,0 +1,16 @@
+# apt packages installed by install/10-packages.sh and listed in autoinstall.yaml.
+# One per line. After editing, run install/sync_autoinstall.sh to update autoinstall.yaml.
+git
+vim
+xclip
+calc
+wget
+curl
+gpg
+python3-pip
+zsh
+thefuck
+zsh-autosuggestions
+zsh-syntax-highlighting
+software-properties-common
+apt-transport-https

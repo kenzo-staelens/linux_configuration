@@ -1,4 +1,4 @@
-#/usr/bin/bash
+#!/usr/bin/bash
 
 docker stop db
 docker system prune -f --all --volumes

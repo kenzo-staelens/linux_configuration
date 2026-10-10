@@ -22,7 +22,7 @@ ZSH_THEME='kali-like'
 source $ZSH/oh-my-zsh.sh
 
 for z_alias in "${ZALIAS_LOAD[@]}"; do
-    source "$ZALIAS/$z_alias"
+    [[ -r "$ZALIAS/$z_alias" ]] && source "$ZALIAS/$z_alias"
 done
 
 for z_plugin in "$ZPLUGIN_LOAD[@]"; do
@@ -31,7 +31,7 @@ done
 
 if [[ $WORK -eq 1 ]]; then
     for z_alias_work in "$ZALIAS_LOAD_WORK[@]"; do
-        source "$ZALIAS/$z_alias_work"
+        [[ -r "$ZALIAS/$z_alias_work" ]] && source "$ZALIAS/$z_alias_work"
     done
 fi
 
@@ -41,7 +41,7 @@ source $ZALIAS/.aliases
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
 
-. "$HOME/.local/bin/env"
+[[ -r "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"

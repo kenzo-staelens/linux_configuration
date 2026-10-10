@@ -3,7 +3,7 @@ autoinstall:
   identity:
     hostname: pc-kenzo-ubuntu
     username: kenzo
-    password: $6$AsD0fqoSPc5V0cnK$G2ZV7dRlGoFNMcLeylpbu8OP9TQ597AazuOxxKEQUPAvHzmkElnvviTP87t9jsnhvJeDOOqPze3L3rm9VKwmb0
+    password: "$6$AsD0fqoSPc5V0cnK$G2ZV7dRlGoFNMcLeylpbu8OP9TQ597AazuOxxKEQUPAvHzmkElnvviTP87t9jsnhvJeDOOqPze3L3rm9VKwmb0"
   refresh-installer:
     update: true
   keyboard:

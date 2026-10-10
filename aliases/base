@@ -2,30 +2,23 @@
 
 alias cls=clear
 alias python='python3'
-alias checklist="$HOME/tools/checklist.sh"
 alias autocommit="$HOME/tools/autocommit.py"
 alias multitool="$HOME/tools/multitool_files/multitool.py"
-alias new_autocommit="$HOME/tools/new_autocommit.sh"
-alias cyberchef='python3 -m webbrowser https://gchq.github.io/CyberChef/'
 alias shutdown='sudo shutdown now;'
 alias ruffix='ruff check . --fix --unsafe-fixes --fixable=ALL'
 alias lh='ls -lh'
 alias clip='xclip -selection clipboard'
 
-clipfile(){
-    cat $1 | xclip -selection clipboard
-}
-
 realias(){
     # force reloading env if those changed
     source ~/.zshenv
     for z_alias in "${ZALIAS_LOAD[@]}"; do
-        source "$ZALIAS/$z_alias"
+        [[ -r "$ZALIAS/$z_alias" ]] && source "$ZALIAS/$z_alias"
     done
 
     if [[ $WORK -eq 1 ]]; then
         for z_alias_work in "$ZALIAS_LOAD_WORK[@]"; do
-            source "$ZALIAS/$z_alias_work"
+            [[ -r "$ZALIAS/$z_alias_work" ]] && source "$ZALIAS/$z_alias_work"
         done
     fi
 }
@@ -40,25 +33,7 @@ startrebase(){
     git rebase ${*: -1:1}
 }
 
-listblame(){
-    DIR=$1
-    IFS="$\n"
-    cd "$DIR"
-    for i in $(find . -iname "*.py"); do
-        LIST="`git blame --line-porcelain "$i" | grep 'author' | sed "s,author,," | tr -d ' '`
-        $LIST"
-    done
-    echo "$LIST" | sort | unic -ic | sort -nr
-    unset IFS
-}
-
 #directory traversal
-# mkdir and cd
-moveinto(){
-    mkdir $1
-    cd $1
-}
-
 ## projectroot
 mark_projectroot(){
     if [[ $1 != '' ]]; then
@@ -115,4 +90,4 @@ d() {
 }
 
 for index ({1..9}) alias "$index"="cd -${index}"; unset index
-PATH="$PATH:~/tools:~/.local/bin"
+PATH="$PATH:$HOME/tools:$HOME/.local/bin"

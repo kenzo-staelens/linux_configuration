@@ -1,28 +1,15 @@
 #!/usr/bin/bash
 _ORIG_PATH=$PATH
-PATH="$_ORIG_PATH:/home/kenzo/Desktop/tools:~/.local/bin"
+PATH="$_ORIG_PATH:$HOME/Desktop/tools:$HOME/.local/bin"
 alias pipbreak="pip install --break-system-packages"
-
-mirroraudio(){
-    pactl load-module module-remap-sink sink_name=reverse-stereo master=0 channels=2 master_channel_map=front-right,    front-left channel_map=front-left,front-right
-    pactl set-default-sink reverse-stereo
-}
-
-update_discord(){
-    TEMP_DEB="$(mktemp)" &&
-    curl -L -o "$TEMP_DEB" 'https://discord.com/api/download/stable?platform=linux&format=deb' &&
-    sudo apt install "$TEMP_DEB"
-    mv $TEMP_DEB "/tmp/discord.deb"
-    rm -f "/tmp/discord.deb"
-}
 
 function denter() {
     # enter container with more tools
-    sshrc=$(readlink "$HOME/.sshrc.d")
+    sshrc=$(readlink -f "$HOME/.sshrc")
     copy_files=(
         "/usr/bin/vim.basic"
         "/lib/x86_64-linux-gnu/libgpm.so.2"
-        "$sshrc/.sshrc"
+        "$sshrc"
     )
     copy_to=(
         "/usr/bin/vim"
