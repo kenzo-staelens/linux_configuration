@@ -17,5 +17,5 @@ link "$CONFIG_ROOT/zsh_config/zsh/kali-like.zsh-theme" "$ZDOTDIR/ohmyzsh/custom/
 link "$CONFIG_ROOT/aliases/base"   "$ZALIAS/base"
 link "$CONFIG_ROOT/aliases/system" "$ZALIAS/system"
 
-# system specific aliases, not tracked
-[ -f "$ZALIAS/.aliases" ] || echo '#!/usr/bin/bash' > "$ZALIAS/.aliases"
+# system specific/private config, not tracked
+[ -f "$ZALIAS/z_private_config" ] || echo '#!/usr/bin/bash' > "$ZALIAS/z_private_config"

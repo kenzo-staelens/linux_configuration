@@ -23,3 +23,19 @@ function denter() {
     docker exec -it $container /bin/bash --rcfile /.sshrc
 }
 
+# tar over ssh
+sstar() {
+    if [ "$#" -ne 3 ]; then
+        echo "usage: sstar <host> <remote-dir> <target>" >&2
+        return 2
+    fi
+    local host="$1" loc="$2" target="$3" name
+    name="${target%/}"; name="${name##*/}"          # basename, trailing slash safe
+
+    ssh -T "$host" "tar -czf - -C '$loc' '$target'" > "${name}.tar.gz" || {
+        echo "sstar: transfer failed (removing partial file)" >&2
+        rm -f "${name}.tar.gz"
+        return 1
+    }
+    echo "wrote ${name}.tar.gz ($(du -h "${name}.tar.gz" | cut -f1))"
+}

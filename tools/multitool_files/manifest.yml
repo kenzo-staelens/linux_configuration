@@ -1,1 +1,8 @@
-- yml/*.yml
+manifest_version: v2
+name: multitool
+description: "daily dev tooling"
+version: "1.0.0"
+author: "Kenzo Staelens"
+license: MIT
+include:
+    - yml/*.yml

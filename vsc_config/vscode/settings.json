@@ -145,7 +145,7 @@
         "vs-kubernetes.crd-code-completion": "disabled",
         "vscode-kubernetes.helm-path-linux": "/home/kenzo/.local/state/vs-kubernetes/tools/helm/linux-amd64/helm",
         "vscode-kubernetes.minikube-path-linux": "/home/kenzo/.local/state/vs-kubernetes/tools/minikube/linux-amd64/minikube",
-        "vs-kubernetes.minikube-show-information-expiration": "2026-10-15T12:36:43.903Z"
+        "vs-kubernetes.minikube-show-information-expiration": "2026-11-05T08:08:57.493Z"
     },
     "[xml]": {
         "editor.defaultFormatter": "DotJoshJohnson.xml"
